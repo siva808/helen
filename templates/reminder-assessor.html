@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reminder Assessor</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Trek Permit</h2>
+      <nav>
+        <a class="active" href="{% url 'home' %}">Dashboard</a>
+        <a href="{% url 'trek_leader_directory' %}">Trek Leaders</a>
+        <a href="{% url 'guidess' %}">Guides</a>
+        <a href="{% url 'reminder_assessor' %}">Reminder Assessor</a>
+        <hr />
+        <p>Admin</p>
+        <a href="{% url 'add_trek' %}">Add New Trek</a>
+        <hr />
+        <a>Settings</a>
+        <a>Logout</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <h1>Reminder Efficacy Assessor</h1>
+      <p>Leverage AI to predict the effectiveness of sending a reminder.</p>
+
+      <div class="form-card">
+        <h2>Reminder Efficacy Assessor</h2>
+        <p>Use AI to assess the probability of a reminder being effective for a trek leader.</p>
+
+        <form id="efficacy-form" method="POST" action="{% url 'reminder_assessor' %}">
+          {% csrf_token %}
+          
+          <label for="trekName">Trek Name</label>
+          <input type="text" id="trekName" name="trek" placeholder="e.g., Surya Top Expedition" required />
+
+        <label for="trekLeader">Trek Leader (Optional)</label>
+        <select id="trekLeader" name="leader" class="form-select">
+          <option selected disabled>Select a leader to prefill data</option>
+          {% for leader in leaders %}
+            <option value="{{ leader.id }}">{{ leader.full_name }}</option>
+          {% endfor %}
+        </select>
+
+
+          <label for="experience">Trek Leader Experience</label>
+          <select id="experience" name="experience" required>
+            <option selected disabled>Select experience level</option>
+            <option>Novice</option>
+            <option>Intermediate</option>
+            <option>Expert</option>
+          </select>
+
+          <label for="deadline">Time to Deadline (Days)</label>
+          <input type="number" id="deadline" name="days_to_deadline" placeholder="e.g., 7" required />
+
+          <button type="submit" class="submit-btn">🚀 Assess Efficacy</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

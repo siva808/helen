@@ -1,0 +1,321 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #fffbe9;
+}
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background-color: #1e1e1e;
+  color: #fff;
+  padding: 20px;
+}
+.sidebar h2 {
+  margin-top: 0;
+}
+.sidebar nav a {
+  display: block;
+  color: #ddd;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.sidebar nav a.active,
+.sidebar nav a:hover {
+  color: #fff;
+  font-weight: bold;
+}
+.sidebar hr {
+  border: 0.5px solid #444;
+  margin: 15px 0;
+}
+.sidebar nav p {
+  margin: 10px 0 5px;
+  font-size: 0.9em;
+  color: #aaa;
+}
+
+/* Main Content */
+main {
+  flex-grow: 1;
+  padding: 30px;
+}
+main h1 {
+  margin-top: 0;
+}
+.trek-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #ddd;
+  padding: 20px;
+  width: 300px;
+}
+.instance {
+  margin-top: 10px;
+  background: #f9f9f9;
+  padding: 10px;
+  border-radius: 8px;
+}
+.date {
+  font-weight: bold;
+}
+.badge {
+  display: inline-block;
+  background: #ffd700;
+  color: #000;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.85em;
+  float: right;
+}
+.info {
+  font-size: 0.9em;
+  margin: 4px 0;
+}
+.tasks span {
+  display: inline-block;
+  width: 120px;
+}
+.mark {
+  background-color: #ffd700;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+/* Leader Page Specific Styles */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.add-btn {
+  background-color: #ffd700;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.search-box {
+  margin: 20px 0;
+  padding: 10px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 1em;
+}
+
+.leader-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.leader-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #ddd;
+  padding: 20px;
+  width: 280px;
+  text-align: center;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background-color: #eee;
+  line-height: 100px;
+  font-size: 12px;
+  color: #888;
+  border: 2px solid #ffd700;
+}
+
+.role {
+  font-style: italic;
+  color: #555;
+}
+
+.profile-btn {
+  margin-top: 10px;
+  background-color: #fff8d0;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+
+/* Reminder Assessor Styles */
+.form-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 30px;
+  max-width: 600px;
+  margin-top: 20px;
+}
+
+.form-card h2 {
+  margin-top: 0;
+}
+
+.form-card label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.form-card input,
+.form-card select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1em;
+  background-color: #fffbe9;
+}
+
+.submit-btn {
+  margin-top: 25px;
+  width: 100%;
+  padding: 12px;
+  background-color: #ffd700;
+  border: none;
+  border-radius: 8px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+}
+/* Add New Trek Form Styling */
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1em;
+  background-color: #fffbe9;
+  resize: vertical;
+}
+
+input[type="file"] {
+  background-color: #fffbe9;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.hint-text {
+  font-size: 0.9em;
+  color: #888;
+  margin-top: 5px;
+}
+/* Add New Trek Leader Page */
+input[type="email"],
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fffbe9;
+  font-size: 1em;
+}
+
+input[type="file"] {
+  width: 100%;
+  background-color: #fffbe9;
+  border: 1px solid #ddd;
+  padding: 8px;
+  border-radius: 8px;
+  margin-top: 5px;
+}
+
+.hint-text {
+  font-size: 0.85em;
+  color: #777;
+  margin-top: 4px;
+}
+
+.submit-btn {
+  margin-top: 25px;
+  width: 100%;
+  padding: 12px;
+  background-color: #ffd700;
+  border: none;
+  border-radius: 8px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+}
+/* Form Card */
+.form-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  max-width: 500px;
+  margin-top: 20px;
+}
+
+form label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fffbe9;
+}
+
+input[type="file"] {
+  padding: 6px;
+}
+
+.hint-text {
+  font-size: 0.85em;
+  color: #777;
+  margin-top: 4px;
+}
+
+.submit-btn {
+  margin-top: 25px;
+  width: 100%;
+  padding: 12px;
+  background-color: #ffd700;
+  border: none;
+  border-radius: 8px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+}

@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trek Dashboard</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Trek Permit</h2>
+      <nav>
+        <a class="active" href="/">Dashboard</a>
+        <a href="/trek_leader_directory/">Trek Leaders</a>
+        <a href="/guides/" >Guides</a>
+        <a href="/reminder-assessor/">Reminder Assessor</a>
+        <hr />
+        <p>Admin</p>
+        <a href="/add-trek/">Add New Trek</a>
+        <hr />
+        <a>Settings</a>
+        <a>Logout</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <h1>Trek Overview</h1>
+      <p>Manage and monitor your upcoming treks.</p>
+
+      <div class="trek-grid">
+        <!-- Card -->
+        {% for reminder in reminders %}
+      <div class="card">
+        <h2>{{ reminder.trek_name }}</h2>
+        <p>Exciting trek led by {{ reminder.trek_leader }} and guided by {{ reminder.guide_name }}</p>
+        <div class="instance">
+          <div class="date">📅 {{ reminder.start_date|date:"M j" }} - {{ reminder.end_date|date:"M j, Y" }}</div>
+          <div class="badge">Upcoming</div>
+          <div class="info">Reg. Closes: {{ reminder.registration_closes|date:"M j, Y" }}</div>
+          <div class="info">👤 Leader: {{ reminder.trek_leader }}</div>
+          <div class="info">🎒 Guide: {{ reminder.guide_name }}</div>
+          <div class="tasks">
+            <span>Doc Reminders:</span> <button class="mark">✔ Mark</button><br>
+            <span>Final Calls:</span> <button class="mark">✔ Mark</button><br>
+            <span>Permit Process:</span> <button class="mark">✔ Mark</button>
+          </div>
+        </div>
+      </div>
+     {% empty %}
+     <p>No upcoming treks yet.</p>
+     {% endfor %}
+
+
+        <!-- Repeat for other treks -->
+        <!-- You can duplicate the .card block for other treks -->
+      </div>
+    </main>
+  </div>
+
+  <script src="{% static 'script.js' %}"></script>
+</body>
+</html>

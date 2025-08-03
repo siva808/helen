@@ -1,0 +1,61 @@
+{%load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add New Trek</title>
+  <link rel="stylesheet" href="{% static 'style.css'%}" />
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Trek Permit</h2>
+      <nav>
+        <a class="active" href="/">Dashboard</a>
+        <a href="{% url 'trek_leader_directory'%}">Trek Leaders</a>
+        <a href="'{% url 'guidess'%}" >Guides</a>
+        <a href="{% url 'reminder_assessor'%}">Reminder Assessor</a>
+        <hr />
+        <p>Admin</p>
+        <a href="{% url 'add_trek'%}">Add New Trek</a>
+        <hr />
+        <a>Settings</a>
+        <a>Logout</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <h1>Add New Trek</h1>
+      <p>Enter the details for the new trek. It will be added to the dashboard.</p>
+
+      <div class="form-card">
+        <h2>🗻 New Trek Details</h2>
+        <p>Fill in the information for the new trek.</p>
+
+        <form id="addTrekForm" method="POST" enctype="multipart/form-data" action="{% url 'add_trek' %}">
+  {% csrf_token %}
+
+  <label for="trekName">Trek Name</label>
+  <input type="text" id="trekName" name="trekName" placeholder="e.g., Roopkund Trek" required />
+
+  <label for="description">Description</label>
+  <textarea id="description" name="description" placeholder="A brief description of the trek." rows="4" required></textarea>
+
+  <label for="trekImage">Trek Image (Optional)</label>
+  <input type="file" id="trekImage" name="trekImage" />
+  <p class="hint-text">Max 5MB. If left blank, a default placeholder will be used.</p>
+
+  <label for="aiHint">Image AI Hint (Optional)</label>
+  <input type="text" id="aiHint" name="aiHint" placeholder="e.g., mystery lake mountains" />
+
+  <button type="submit" class="submit-btn">➕ Add Trek</button>
+</form>
+
+      </div>
+    </main>
+  </div>
+</body>
+</html>

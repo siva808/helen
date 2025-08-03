@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add New Guide</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Trek Permit</h2>
+      <nav>
+        <a class="active" href="/">Dashboard</a>
+        <a href="{% url 'trek_leader_directory'%}">Trek Leaders</a>
+        <a href="{% url 'guidess'%}" >Guides</a>
+        <a href="{% url 'reminder_assessor'%}">Reminder Assessor</a>
+        <hr />
+        <p>Admin</p>
+        <a href="{% url 'add_trek'%}">Add New Trek</a>
+        <hr />
+        <a>Settings</a>
+        <a>Logout</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <h1>Add New Guide</h1>
+      <p>Enter the details for the new guide.</p>
+
+      <div class="form-card">
+        <h2>🧭 New Guide Details</h2>
+        <p>Fill in the information for the new guide.</p>
+
+       <form id="addGuideForm" method="POST" enctype="multipart/form-data" action="{% url 'add_guide' %}">
+  {% csrf_token %}
+  
+  <label for="fullName">Full Name</label>
+  <input type="text" id="fullName" name="fullName" placeholder="e.g., Alok Gupta" required />
+
+  <label for="email">Email Address</label>
+  <input type="email" id="email" name="email" placeholder="e.g., alok.gupta@example.com" required />
+
+  <label for="phone">Phone Number</label>
+  <input type="text" id="phone" name="phone" placeholder="e.g., +91 88765 12345" required />
+
+  <label for="experience">Experience Level</label>
+  <select id="experience" name="experience" required>
+    <option selected disabled>Select experience level</option>
+    <option>Beginner</option>
+    <option>Intermediate</option>
+    <option>Expert</option>
+  </select>
+
+  <label for="idType">Primary ID Document Type</label>
+  <select id="idType" name="idType" required>
+    <option selected disabled>Select ID document type</option>
+    <option>Aadhar</option>
+    <option>Passport</option>
+    <option>Voter ID</option>
+  </select>
+
+  <label for="idUpload">Upload Primary ID Document</label>
+  <input type="file" id="idUpload" name="idUpload" required />
+
+  <label for="profileImage">Profile Image (Optional)</label>
+  <input type="file" id="profileImage" name="profileImage" />
+  <p class="hint-text">Max 2MB. If left blank, a default placeholder will be used.</p>
+
+  <label for="aiHint">Profile Image AI Hint (Optional)</label>
+  <input type="text" id="aiHint" name="aiHint" placeholder="e.g., male guide smiling" />
+
+  <button type="submit" class="submit-btn">🧭 Add Guide</button>
+</form>
+
+      </div>
+    </main>
+  </div>
+</body>
+</html>

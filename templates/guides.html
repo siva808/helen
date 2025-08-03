@@ -1,0 +1,59 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guides Directory</title>
+  <link rel="stylesheet" href="{% static 'style.css'%}" />
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Trek Permit</h2>
+      <nav>
+        <a class="active" href="/">Dashboard</a>
+        <a href="{% url 'trek_leader_directory'%}">Trek Leaders</a>
+        <a href="{%  url 'guidess'%}" >Guides</a>
+        <a href="{% url 'reminder_assessor'%}">Reminder Assessor</a>
+        <hr />
+        <p>Admin</p>
+        <a href="{% url 'add_trek'%}">Add New Trek</a>
+        <hr />
+        <a>Settings</a>
+        <a>Logout</a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main>
+      <div class="header">
+        <div>
+          <h1>Guide Directory</h1>
+          <p>Browse and manage guide profiles.</p>
+        </div>
+        <a class="add-btn" href="{%url 'add_guide'%}">➕ Add New Guide</a>
+      </div>
+
+      <input type="text" placeholder="🔍 Search guides by name..." class="search-box" />
+
+      <div class="leader-grid">
+        <!-- Guide Cards -->
+         {% for guide in guides %}
+        <div class="leader-card">
+          <div class="avatar">100 × 100</div>
+          <h3>{{ guide.full_name }}</h3>
+          <p class="role">{{guide.experience}}</p>
+          <p>📧 {{guide.email}}</p>
+          <p>📞 +91 {{guide.phone}}</p>
+          <button class="profile-btn">View Profile & Documents</button>
+        </div>
+        {% empty %}
+        <p>No upcoming treks yet.</p>
+        {% endfor %}
+      </div>
+    </main>
+  </div>
+</body>
+</html>
